@@ -1,0 +1,280 @@
+/* styles.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+.root-pane {
+    -fx-background-color: #1a1a1a;
+    -fx-font-family: 'Inter', Arial, sans-serif;
+}
+
+/* Typography & Colors */
+.text-forest-green {
+    -fx-text-fill: #188038;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #ffffff;
+    -fx-opacity: 0.9;
+}
+
+/* Top Bar & Search Apple Capsule */
+.top-bar {
+    -fx-background-color: transparent;
+}
+.capsule-search {
+    -fx-background-color: rgba(60, 60, 60, 0.4);
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(255, 255, 255, 0.4);
+    -fx-font-size: 13px;
+    -fx-padding: 8px 20px;
+    -fx-background-radius: 30px;
+    -fx-border-color: rgba(255, 255, 255, 0.05);
+    -fx-border-radius: 30px;
+    -fx-alignment: center;
+}
+.capsule-search:focused {
+    -fx-background-color: rgba(80, 80, 80, 0.6);
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Glassmorphism Deep Apple Style */
+.glass-panel-deep {
+    -fx-background-color: linear-gradient(to bottom right, rgba(45, 45, 45, 0.7), rgba(25, 25, 25, 0.85));
+    -fx-background-radius: 20px;
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 25, 0, 0, 10);
+}
+
+/* Watchlist Grid Cards */
+.glass-card {
+    -fx-background-color: linear-gradient(to bottom right, rgba(50, 50, 50, 0.6), rgba(30, 30, 30, 0.6));
+    -fx-background-radius: 16px;
+    -fx-border-color: rgba(255, 255, 255, 0.05);
+    -fx-border-radius: 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 4);
+}
+.glass-card-selected {
+    -fx-border-color: rgba(24, 128, 56, 0.4);
+    -fx-border-width: 1.5px;
+    -fx-background-color: linear-gradient(to bottom right, rgba(50, 50, 50, 0.8), rgba(24, 128, 56, 0.15));
+}
+.logo-frame {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-background-radius: 50px;
+    -fx-border-color: rgba(255, 255, 255, 0.15);
+    -fx-border-radius: 50px;
+    -fx-alignment: center;
+    -fx-padding: 2px;
+}
+
+
+.ticker-bold {
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+    -fx-text-fill: white;
+}
+.price-green-small { -fx-font-size: 11px; -fx-text-fill: #188038; -fx-font-weight: 600; }
+.price-red-small { -fx-font-size: 11px; -fx-text-fill: #d93025; -fx-font-weight: 600; }
+
+/* Hero Area (NVIDIA Style) */
+.hero-name-bold {
+    -fx-font-size: 20px;
+    -fx-font-weight: 700;
+    -fx-text-fill: white;
+}
+.hero-price-glow {
+    -fx-font-size: 50px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #188038;
+    -fx-effect: dropshadow(three-pass-box, rgba(24, 128, 56, 0.6), 15, 0, 0, 0);
+}
+.hero-change {
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #188038;
+    -fx-padding: 0 0 10 0; /* Align with large text */
+}
+
+/* AreaChart - Infinite Trajectory */
+.infinite-chart {
+    -fx-padding: 0px 0px 20px 0px;
+}
+.infinite-chart .chart-plot-background {
+    -fx-background-color: transparent;
+}
+.infinite-chart .chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+.infinite-chart .chart-horizontal-grid-lines {
+    -fx-stroke: transparent;
+}
+.infinite-chart .chart-line-symbol {
+    -fx-background-color: transparent, transparent;
+    -fx-padding: 0;
+}
+.infinite-chart .chart-series-line {
+    -fx-stroke: #188038;
+    -fx-stroke-width: 4px;
+    -fx-effect: dropshadow(three-pass-box, rgba(24, 128, 56, 0.5), 10, 0, 0, 0);
+}
+.infinite-chart .chart-series-area-fill {
+    -fx-fill: linear-gradient(to bottom, rgba(24, 128, 56, 0.4) 0%, rgba(24, 128, 56, 0.0) 100%);
+}
+.infinite-chart .axis {
+    -fx-tick-label-fill: #888888;
+    -fx-font-size: 10px;
+}
+.infinite-chart .axis:bottom, .infinite-chart .axis:right {
+    -fx-border-color: transparent;
+}
+.infinite-chart .axis-tick-mark {
+    -fx-stroke: transparent;
+}
+.infinite-chart .axis-minor-tick-mark {
+    -fx-stroke: transparent;
+}
+
+/* Bottom Stats Container */
+.stats-container {
+    -fx-border-width: 1 0 0 0;
+    -fx-border-color: rgba(255,255,255,0.05);
+}
+.stat-header {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: white;
+}
+.stat-title {
+    -fx-font-size: 14px;
+    -fx-text-fill: #888888;
+}
+.stat-value {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: white;
+}
+
+/* Indices */
+.index-title {
+    -fx-font-size: 12px;
+    -fx-text-fill: #888888;
+}
+.index-val {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: white;
+}
+
+/* Widget iOS Calculator */
+.ios-slider {
+    -fx-padding: 10px 0;
+}
+.ios-slider .track {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-pref-height: 4px;
+    -fx-background-radius: 2px;
+}
+.ios-slider .thumb {
+    -fx-background-color: #188038;
+    -fx-pref-height: 16px;
+    -fx-pref-width: 16px;
+    -fx-background-radius: 10px;
+}
+.segmented-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-text-fill: #aaaaaa;
+    -fx-font-size: 10px;
+    -fx-font-weight: 600;
+    -fx-padding: 5px 10px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+.segmented-btn-active {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-text-fill: white;
+}
+.contributions-box {
+    -fx-background-color: rgba(0,0,0,0.2);
+    -fx-background-radius: 12px;
+    -fx-padding: 10px;
+}
+.slider-label { -fx-font-size: 11px; -fx-text-fill: #aaaaaa; -fx-font-weight: 600; }
+.contrib-val { -fx-font-size: 11px; -fx-text-fill: white; -fx-font-weight: 600; }
+
+/* Neon Capsule Projection */
+.neon-capsule {
+    -fx-background-color: rgba(24, 128, 56, 0.1);
+    -fx-border-color: #188038;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 16px;
+    -fx-background-radius: 16px;
+    -fx-effect: dropshadow(three-pass-box, rgba(24, 128, 56, 0.2), 10, 0, 0, 0);
+}
+.neon-value {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #188038;
+}
+.neon-sub { -fx-font-size: 9px; -fx-text-fill: #aaaaaa; }
+.neon-profit { -fx-font-size: 10px; -fx-text-fill: #188038; -fx-font-weight: 600; }
+
+/* Gemini Chat Widget */
+.transparent-scroll { -fx-background: transparent; -fx-background-color: transparent; }
+.transparent-scroll .viewport { -fx-background-color: transparent; }
+.chat-bubble-user {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: white;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 15px 15px 0px 15px;
+    -fx-font-size: 12px;
+}
+.chat-bubble-ai {
+    -fx-background-color: rgba(0, 0, 0, 0.3);
+    -fx-text-fill: #cccccc;
+    -fx-padding: 10px 14px;
+    -fx-background-radius: 0px 15px 15px 15px;
+    -fx-font-size: 12px;
+}
+.gemini-input-container {
+    -fx-background-color: rgba(0, 0, 0, 0.4);
+    -fx-background-radius: 25px;
+    -fx-padding: 5px 15px;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-radius: 25px;
+}
+.gemini-input {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #666666;
+    -fx-font-size: 12px;
+}
+.gemini-input:focus {
+    -fx-border-color: #188038;
+    -fx-border-radius: 4px;
+    -fx-effect: dropshadow(three-pass-box, rgba(24, 128, 56, 0.4), 10, 0, 0, 0);
+}
+.stars-icon { -fx-text-fill: #8ab4f8; -fx-font-size: 14px; }
+.stars-icon-large { -fx-text-fill: #8ab4f8; -fx-font-size: 20px; }
+
+/* ContextMenu Styles (Autocomplete) */
+.context-menu {
+    -fx-background-color: rgba(30, 30, 30, 0.95);
+    -fx-background-radius: 8px;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 15, 0, 0, 5);
+}
+.menu-item {
+    -fx-padding: 8px 15px;
+}
+.menu-item:hover, .menu-item:focused {
+    -fx-background-color: rgba(24, 128, 56, 0.2);
+}
+.menu-item .label {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: 400;
+}

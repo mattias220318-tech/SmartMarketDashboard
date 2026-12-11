@@ -1,0 +1,16 @@
+# Archivos de compilacion
+target/
+
+# Base de datos local (se crea sola al usar la app)
+*.db
+
+# Archivos de Eclipse
+.classpath
+.project
+.settings/
+
+# Accesos directos de Windows
+*.lnk
+
+# Claves locales
+.env

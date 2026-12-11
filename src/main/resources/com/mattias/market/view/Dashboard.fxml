@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Polyline?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mattias.market.controller.DashboardController" stylesheets="@styles.css" styleClass="root-pane">
+    
+    <top>
+        <HBox alignment="CENTER" styleClass="top-bar">
+            <padding><Insets top="20" right="20" bottom="10" left="20"/></padding>
+            <TextField fx:id="searchField" promptText="Buscar empresas o tickers..." styleClass="search-field, capsule-search" prefWidth="500"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox prefWidth="320" spacing="15" styleClass="side-panel">
+            <padding><Insets top="10" right="15" bottom="20" left="20"/></padding>
+            
+            <Label text="Compact Watchlist" styleClass="section-title"/>
+            
+            <GridPane fx:id="watchlistGrid" hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="glass-card" spacing="8">
+                    <padding><Insets top="12" right="12" bottom="10" left="12"/></padding>
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <HBox styleClass="logo-frame">
+                            <ImageView fitWidth="40" fitHeight="40" preserveRatio="true">
+                                <image><Image url="@images/AAPL.png"/></image>
+                                <clip><Circle centerX="20" centerY="20" radius="20"/></clip>
+                            </ImageView>
+                        </HBox>
+                        <VBox>
+                            <Label text="AAPL" styleClass="ticker-bold"/>
+                            <Label text="Cargando..." styleClass="price-green-small"/>
+                        </VBox>
+                    </HBox>
+                    <Polyline points="0,15,15,10,30,12,45,5,60,0,75,5" stroke="#188038" strokeWidth="2" fill="transparent"/>
+                </VBox>
+
+                <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="glass-card" spacing="8">
+                    <padding><Insets top="12" right="12" bottom="10" left="12"/></padding>
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <HBox styleClass="logo-frame">
+                            <ImageView fitWidth="40" fitHeight="40" preserveRatio="true">
+                                <image><Image url="@images/TSLA.png"/></image>
+                                <clip><Circle centerX="20" centerY="20" radius="20"/></clip>
+                            </ImageView>
+                        </HBox>
+                        <VBox>
+                            <Label text="TSLA" styleClass="ticker-bold"/>
+                            <Label text="Cargando..." styleClass="price-red-small"/>
+                        </VBox>
+                    </HBox>
+                    <Polyline points="0,5,15,10,30,15,45,5,60,18,75,20" stroke="#d93025" strokeWidth="2" fill="transparent"/>
+                </VBox>
+
+                <VBox GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="glass-card" spacing="8">
+                    <padding><Insets top="12" right="12" bottom="10" left="12"/></padding>
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <HBox styleClass="logo-frame">
+                            <ImageView fitWidth="40" fitHeight="40" preserveRatio="true">
+                                <image><Image url="@images/MSFT.png"/></image>
+                                <clip><Circle centerX="20" centerY="20" radius="20"/></clip>
+                            </ImageView>
+                        </HBox>
+                        <VBox>
+                            <Label text="MSFT" styleClass="ticker-bold"/>
+                            <Label text="Cargando..." styleClass="price-red-small"/>
+                        </VBox>
+                    </HBox>
+                    <Polyline points="0,0,15,10,30,5,45,15,60,10,75,20" stroke="#d93025" strokeWidth="2" fill="transparent"/>
+                </VBox>
+
+                <VBox GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="glass-card, glass-card-selected" spacing="8">
+                    <padding><Insets top="12" right="12" bottom="10" left="12"/></padding>
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <HBox styleClass="logo-frame">
+                            <ImageView fitWidth="40" fitHeight="40" preserveRatio="true">
+                                <image><Image url="@images/NVDA.png"/></image>
+                                <clip><Circle centerX="20" centerY="20" radius="20"/></clip>
+                            </ImageView>
+                        </HBox>
+                        <VBox>
+                            <Label text="NVDA" styleClass="ticker-bold"/>
+                            <Label text="Cargando..." styleClass="price-green-small"/>
+                        </VBox>
+                    </HBox>
+                    <Polyline points="0,20,15,18,30,10,45,15,60,5,75,0" stroke="#188038" strokeWidth="2" fill="transparent"/>
+                </VBox>
+            </GridPane>
+            
+            <Label text="NVIDIA NVDA" styleClass="section-title"/>
+            <VBox fx:id="newsList" spacing="12" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="15" styleClass="center-panel">
+            <padding><Insets top="10" right="20" bottom="20" left="5"/></padding>
+
+            <VBox styleClass="glass-panel-deep" VBox.vgrow="ALWAYS" spacing="0">
+                
+                <VBox spacing="5">
+                    <padding><Insets top="25" right="30" bottom="5" left="30"/></padding>
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <HBox styleClass="logo-frame">
+                            <ImageView fx:id="companyLogo" fitWidth="60" fitHeight="60" preserveRatio="true">
+                                <image><Image url="@images/NVDA.png"/></image>
+                                <clip><Circle centerX="30" centerY="30" radius="30"/></clip>
+                            </ImageView>
+                        </HBox>
+                        <Label fx:id="companyName" text="NVIDIA Corporation (NVDA)" styleClass="hero-name-bold"/>
+                    </HBox>
+                    <HBox alignment="BOTTOM_LEFT" spacing="15">
+                        <Label fx:id="currentPrice" text="USD 890.30" styleClass="hero-price-glow"/>
+                        <Label fx:id="priceChange" text="+3.50% (+30.22 USD)" styleClass="hero-change"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <AreaChart fx:id="mainChart" VBox.vgrow="ALWAYS" createSymbols="false" horizontalGridLinesVisible="false" verticalGridLinesVisible="false" styleClass="infinite-chart">
+                    <xAxis>
+                        <CategoryAxis side="BOTTOM" fx:id="xAxis" animated="false" tickMarkVisible="false"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis side="RIGHT" fx:id="yAxis" animated="false" autoRanging="true" tickMarkVisible="false"/>
+                    </yAxis>
+                </AreaChart>
+
+                <VBox styleClass="stats-container">
+                    <padding><Insets top="15" right="30" bottom="15" left="30"/></padding>
+                    <Label text="Estadísticas Rápidas" styleClass="stat-header"/>
+                    <HBox spacing="40">
+                        <padding><Insets top="10"/></padding>
+                        <HBox spacing="5" alignment="BASELINE_LEFT">
+                            <Label text="Máx:" styleClass="stat-title"/>
+                            <Label fx:id="statMax" text="USD 915.20" styleClass="stat-value"/>
+                        </HBox>
+                        <HBox spacing="5" alignment="BASELINE_LEFT">
+                            <Label text="Mín:" styleClass="stat-title"/>
+                            <Label fx:id="statMin" text="USD 850.40" styleClass="stat-value"/>
+                        </HBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <HBox spacing="5" alignment="BASELINE_LEFT">
+                            <Label text="Vol:" styleClass="stat-title"/>
+                            <Label fx:id="statVol" text="102M" styleClass="stat-value"/>
+                        </HBox>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <HBox spacing="20" styleClass="glass-panel-deep">
+                <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="S&amp;P 500" styleClass="index-title"/>
+                    <HBox spacing="10"><Label text="USD 5,389.30" styleClass="index-val"/><Label text="+1.31%" styleClass="price-green-small"/></HBox>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="Nasdaq" styleClass="index-title"/>
+                    <HBox spacing="10"><Label text="USD 16,303.00" styleClass="index-val"/><Label text="-0.37%" styleClass="price-red-small"/></HBox>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="Dow Jones" styleClass="index-title"/>
+                    <HBox spacing="10"><Label text="USD 39,389.07" styleClass="index-val"/><Label text="-3.03%" styleClass="price-red-small"/></HBox>
+                </VBox>
+            </HBox>
+
+        </VBox>
+    </center>
+
+    <right>
+        <VBox prefWidth="350" spacing="15" styleClass="side-panel">
+            <padding><Insets top="10" right="20" bottom="20" left="5"/></padding>
+
+            <VBox spacing="15" styleClass="glass-panel-deep" VBox.vgrow="NEVER">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <Label text="Calculadora Proyectiva" styleClass="section-title"/>
+                
+                <Label text="Inversión Horizon (Years)" styleClass="slider-label"/>
+                <Slider fx:id="timeSlider" min="1" max="50" value="5" showTickMarks="false" styleClass="ios-slider"/>
+                
+                <HBox spacing="5" alignment="CENTER">
+                    <Button fx:id="btn1Y" text="1Y" styleClass="segmented-btn"/>
+                    <Button fx:id="btn5Y" text="5Y" styleClass="segmented-btn, segmented-btn-active"/>
+                    <Button fx:id="btn10Y" text="10Y" styleClass="segmented-btn"/>
+                    <Button fx:id="btn20Y" text="20Y" styleClass="segmented-btn"/>
+                    <Button fx:id="btn30Y" text="30Y" styleClass="segmented-btn"/>
+                    <Button fx:id="btn50Y" text="50Y" styleClass="segmented-btn"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER">
+                    <padding><Insets top="10"/></padding>
+                    <VBox spacing="5" styleClass="contributions-box" HBox.hgrow="ALWAYS">
+                        <Label text="Contributions Edit" styleClass="slider-label"/>
+                        <HBox alignment="CENTER_LEFT" spacing="5"><Label text="Initial:" styleClass="contrib-val"/><TextField fx:id="initialInvestmentField" text="10000" styleClass="gemini-input" prefWidth="60" promptText="0.0"/></HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5"><Label text="Monthly:" styleClass="contrib-val"/><TextField fx:id="monthlyContributionField" text="500" styleClass="gemini-input" prefWidth="60" promptText="0.0"/></HBox>
+                    </VBox>
+                    
+                    <VBox alignment="CENTER" spacing="5" styleClass="neon-capsule">
+                        <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                        <Label fx:id="projectionLabel" text="35,420.80" styleClass="neon-value"/>
+                        <Label text="Currency: USD" styleClass="neon-sub"/>
+                        <Label fx:id="projectionSubLabel" text="Projected Value (5Y NVDA)" styleClass="neon-sub"/>
+                        <Label fx:id="profitLabel" text="Profit: USD 5,420" styleClass="neon-profit"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="15" styleClass="glass-panel-deep" VBox.vgrow="ALWAYS">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <Label text="Comando IA Gemini" styleClass="section-title"/>
+                
+                <ScrollPane fitToWidth="true" styleClass="transparent-scroll" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="aiChatArea" spacing="15">
+                        <HBox alignment="CENTER_RIGHT">
+                            <Label text="Analiza el Q1 de NVDA" styleClass="chat-bubble-user" wrapText="true"/>
+                        </HBox>
+                        <HBox alignment="TOP_LEFT" spacing="10">
+                            <Label text="✨" styleClass="stars-icon"/>
+                            <Label text="Contexto estelar: Superaron expectativas, con excelente performance, con manos IA de NVDA compañía por reusar..." styleClass="chat-bubble-ai" wrapText="true"/>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="gemini-input-container">
+                    <TextField fx:id="aiInputField" promptText="Habla con Gemini o proyecta..." HBox.hgrow="ALWAYS" styleClass="gemini-input"/>
+                    <Label text="✨" styleClass="stars-icon-large"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </right>
+
+</BorderPane>
